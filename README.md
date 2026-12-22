@@ -1,13 +1,12 @@
 # Know You
 
-Know You is a browser-only digital city simulator with two interfaces:
+Know You is a browser-only digital city platform with three views:
 
-- **Community Chat**: topic rooms, message stream, search, and a composer. Messages can link to a city building or car.
-- **Know You City**: explore an original isometric 3D city, place and edit buildings, add cars, watch traffic and time, and attach experience, technology details, phones, and other items to city places.
+- **Community Chat**: topic rooms, message stream, search, and a composer stored locally in IndexedDB.
+- **Career City (LinkedIn)**: import a LinkedIn `Connections.csv` export or enter a manual connection count to generate exactly one 3D building per connection, grouped into **Company** districts with role-based building tiers (1–40 floors).
+- **Dev City (GitHub)**: enter a GitHub profile URL or username to visualize public repositories (buildings scaled by stars, forks as side extensions, colored by programming language), followers (residential buildings), and recent public activity (moving vehicles).
 
-The city uses original procedural models inspired by the user's visual references. It does not include third-party sprite sheets or map artwork.
-
-All data stays in the current browser. This phase has the interface of a community chat, but no cross-device messaging. There is no account system, shared city, or live community feed. Export a backup before clearing browser data, changing browsers, or moving from GitHub Pages to Vercel. Importing a backup replaces the current browser's Know You data. Questions and replies from the earlier prototype are shown as chat messages in their topic rooms.
+All data stays in the current browser. Career City and Dev City snapshots are cached in a separate IndexedDB object store (`city-cache`) inside the existing `know-you` database (upgraded from v1 to v2 without modifying existing chat or backup records). An optional GitHub Personal Access Token stays strictly in session memory.
 
 ## Run locally
 
@@ -18,41 +17,49 @@ npm install
 npm run dev
 ```
 
-To check the production build:
+To verify the production build:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-## Using the city
+## Career City building rules
 
-Open **Community Chat** to select a topic room, write a message, and search past messages. Press Enter to send or Shift+Enter for a new line. Open **Know You City** from the top navigation. Drag the scene to rotate, scroll to zoom, and click a building, car, or plot. The **City plots** grid in the editor is another way to select a plot. Choose an empty plot to build a home, apartment, office, shop, tower, warehouse, park, or stadium. Select a building to edit its details and attach inventory items. Use the controls above the map to pause traffic and city time or change their speed.
+| Professional role | Building type | Floors |
+| --- | --- | --- |
+| Student or intern | Small house | 1–3 |
+| Associate or junior professional | Residential building | 4–8 |
+| Experienced professional | Office building | 9–15 |
+| Manager or senior professional | Commercial tower | 16–25 |
+| Director, founder or executive | Skyscraper | 26–40 |
 
-Existing entries from the earlier Asset Showcase appear in **Unplaced inventory**. Selecting a building lets you place them there. Existing browser data is upgraded when the app next opens.
+## Dev City GitHub mapping
 
-## Publish on GitHub Pages
+| GitHub data | City representation |
+| --- | --- |
+| Public repositories (up to 100 recent) | Buildings |
+| Repository stars | Building height (2–40 floors) |
+| Forks | Attached building extensions |
+| Programming languages | Color-coded technology districts |
+| Followers (up to 100 names + count up to 5,000) | Residential buildings |
+| Recent public activity (last 90 days) | Moving vehicles |
 
-1. Push this folder as the root of a GitHub repository with a `main` branch.
-2. In **Settings → Pages**, choose **GitHub Actions** as the build source.
-3. The included workflow builds and publishes `dist` on each push to `main`.
+## Publish on GitHub Pages / Vercel
 
-The Vite `base: './'` setting lets static assets work under a repository path. In-page navigation avoids deep links that need a server rewrite.
-
-## Move to Vercel
-
-Import the same GitHub repository into Vercel. Vercel detects Vite; the build command is `npm run build` and the output folder is `dist`. A domain change means IndexedDB data will not move automatically. Each user should export a backup on the GitHub Pages site, then import it on the Vercel site.
+- **GitHub Pages**: Push to `main` with **Settings → Pages → GitHub Actions** enabled. The included workflow builds and publishes `dist`. Vite uses `base: './'`.
+- **Vercel**: Import the repository; build command is `npm run build` and output directory is `dist`.
 
 ## Project layout
 
 ```text
-.github/workflows/  GitHub Pages deployment
-src/app/            App shell and navigation
-src/community/      Chat rooms, messages, and linked city subjects
-src/city/scene/     Original city models, map, traffic, and camera
-src/city/           Simulator controls and editor
-src/showcase/       Inventory item editor
-src/profile/        Profile and backup controls
-src/storage/        Data types, IndexedDB, backup migration
-src/styles/         Responsive styles
+.github/workflows/        GitHub Pages deployment
+src/app/                  App shell and top navigation
+src/community/            Community Chat rooms and message stream
+src/career-city/          LinkedIn CSV import, role classification, Career City UI
+src/dev-city/             GitHub REST API client, Dev City generator & UI
+src/city-engine/          Shared instanced buildings, districts, roads, vehicles, viewport
+src/profile/              Profile and backup export/import dialog
+src/storage/              IndexedDB v2 (chat data + city cache) and backup helpers
+src/styles/               Responsive theme styles
 ```

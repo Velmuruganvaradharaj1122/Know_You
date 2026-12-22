@@ -158,3 +158,97 @@
 .chat-info-divider{border-top:1px solid #dfeae8;margin:22px 0}
 @media(max-width:1100px){.chat-layout{grid-template-columns:235px minmax(0,1fr)}.chat-info{display:none}}
 @media(max-width:700px){.chat-page{height:calc(100dvh - 111px);min-height:540px}.chat-topline{padding:19px 20px 15px}.chat-topline-actions{gap:10px}.chat-local-state{display:none}.chat-topline-actions>button{font-size:11px}.chat-layout{display:flex;flex-direction:column;min-height:0}.chat-sidebar{padding:8px 12px;border-right:0;border-bottom:1px solid #dce9e7;flex:none}.chat-sidebar-title,.chat-sidebar-bottom{display:none}.chat-room-list{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}.chat-room{width:auto;flex:none;padding:7px 10px;gap:6px}.chat-room-symbol{width:29px;height:29px;font-size:16px}.chat-room-copy small{display:none}.chat-room-copy strong{font-size:11px}.chat-room-header{padding:10px 16px;min-height:61px}.chat-room-header-icon{height:35px;width:35px;font-size:20px}.chat-search-row{margin:9px 16px 0}.chat-stream{padding:16px}.chat-composer{padding:10px 12px}.chat-message{max-width:91%}.chat-context{padding:7px 14px}}
+
+
+/* Profile Cities (Career City & Dev City) */
+.chat-topline-actions .secondary-top-btn{background:#e4f1ee;color:#174c54;border:1px solid #c3ddd7}
+.chat-topline-actions .secondary-top-btn:hover{background:#d4eae5}
+.chat-city-links{display:flex;gap:6px;align-items:center;font-size:12px}
+
+.profile-city-page .city-summary{flex-wrap:wrap;justify-content:flex-end;gap:14px 20px;white-space:normal}
+.profile-city-page .city-summary strong{font-size:19px}
+
+.profile-city-bar{flex-wrap:wrap;gap:9px;padding-top:10px;padding-bottom:10px}
+.inline-count-form,.inline-url-form{display:flex;align-items:center;gap:6px}
+.inline-count-form input,.inline-url-form input,.inline-token-input{height:37px;border:1px solid #4a7479;border-radius:6px;background:#0f313a;color:#f3fbfb;padding:0 11px;font-size:12px;min-width:0}
+.inline-count-form input{width:105px}
+.inline-url-form input{width:min(270px,52vw)}
+.inline-token-input{width:175px}
+.inline-count-form input::placeholder,.inline-url-form input::placeholder,.inline-token-input::placeholder{color:#8eb0b3}
+.bar-divider{width:1px;height:26px;background:#3a6870;margin:0 2px}
+.camera-presets{display:flex;gap:5px}
+.danger-ghost{background:transparent!important;border-color:#7d5656!important;color:#f7c5c2!important}
+.danger-ghost:hover{background:#5d2f2f!important}
+
+.city-banner-row{display:flex;flex-direction:column;gap:0}
+.city-banner{padding:9px max(4vw,28px);font:12px/1.45 'Segoe UI',sans-serif;font-weight:600}
+.city-banner.error{background:#fdecea;color:#8e2a25;border-bottom:1px solid #f4c6c2}
+.city-banner.info{background:#e6f4f1;color:#1e5d60;border-bottom:1px solid #c5e2dc}
+
+.city-onboarding{max-width:1120px;margin:0 auto;padding:56px max(4vw,28px) 76px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:26px;align-items:start}
+.onboarding-card,.onboarding-rules{background:#fff;border:1px solid #d5e4e2;border-radius:14px;padding:32px;box-shadow:0 12px 32px rgba(18,62,74,.05)}
+.onboarding-badge{display:inline-block;background:#e3f2ee;color:#196f69;font-size:12px;font-weight:800;padding:5px 11px;border-radius:20px;margin-bottom:14px}
+.onboarding-card h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.04em;margin:0 0 12px;color:#143d48}
+.onboarding-card>p{font:15px/1.6 'Segoe UI',sans-serif;color:#516d73;margin:0 0 24px}
+.onboarding-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.onboarding-note{background:#f3f8f7;border-left:3px solid #2b8a7c;border-radius:6px;padding:12px 14px;font:13px/1.55 'Segoe UI',sans-serif;color:#3d5e64}
+.onboarding-note code{background:#e2eeec;padding:1px 5px;border-radius:4px;font-size:12px}
+.onboarding-rules h3{font-size:17px;margin:0 0 14px;color:#173e48}
+.rules-table{display:flex;flex-direction:column;gap:8px}
+.rules-table>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px;background:#f7fbfa;border:1px solid #e2ecea;border-radius:8px;align-items:center}
+.rules-table strong{font-size:13px;color:#1b454f}
+.rules-table span{font-size:12px;font-weight:800;color:#207b75;grid-column:2;grid-row:1 / span 2;text-align:right}
+.rules-table small{font:11px 'Segoe UI',sans-serif;color:#6c8488}
+
+.hover-tooltip{position:absolute;top:19px;right:19px;background:#133e49ea;color:#fff;border-radius:8px;padding:9px 13px;display:flex;flex-direction:column;gap:2px;pointer-events:none;box-shadow:0 8px 22px rgba(9,36,42,.28);max-width:260px}
+.hover-tooltip strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hover-tooltip span{font-size:11px;color:#cde3e3}
+
+.district-3d-label{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1.5px solid #2c7a7b;border-radius:999px;padding:3px 9px;font:700 11px/1.2 'Segoe UI',sans-serif;color:#163d47;white-space:nowrap;box-shadow:0 3px 10px rgba(10,38,44,.18)}
+.district-3d-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.district-3d-label small{color:#5e7d82;font-weight:700}
+
+.inspector-search{position:relative;margin-bottom:16px}
+.inspector-search input{width:100%;height:38px;border:1px solid #cfe0de;border-radius:7px;padding:0 11px;font:13px 'Segoe UI',sans-serif;color:#173640;background:#f9fcfc}
+.inspector-results{margin-top:6px;border:1px solid #d5e5e3;border-radius:8px;max-height:190px;overflow-y:auto;background:#fff;display:flex;flex-direction:column}
+.inspector-results button{border:0;border-bottom:1px solid #edf3f2;background:transparent;padding:8px 10px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.inspector-results button:last-child{border-bottom:0}
+.inspector-results button:hover,.inspector-results button.active{background:#eaf5f2}
+.inspector-results strong{font-size:12px;color:#173e48}
+.inspector-results small{font-size:11px;color:#6c8488}
+
+.building-detail-card{background:#f7fbfa;border:1px solid #d7e7e4;border-radius:10px;padding:15px}
+.building-detail-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.text-link-btn{border:0;background:none;color:#1d716e;font-size:12px;font-weight:800;padding:2px 4px}
+.detail-subtitle{font:13px/1.45 'Segoe UI',sans-serif;color:#4a6970;margin:0 0 12px}
+.detail-list{margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+.detail-list>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e3efed;padding-top:7px;font-size:12px}
+.detail-list dt{color:#6a8488;font-weight:700}
+.detail-list dd{margin:0;color:#173d47;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.detail-actions{display:flex;flex-wrap:wrap;gap:8px}
+.detail-actions .button{flex:1;min-height:38px;padding:8px 12px;font-size:12px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.inspector-guide{display:flex;flex-direction:column;gap:14px}
+.tier-legend h3{font-size:13px;margin:0 0 8px;color:#1a4650}
+.tier-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #edf3f2;font-size:12px}
+.tier-row span{font-weight:800;color:#1f585e}
+.tier-row small{color:#6e878a;text-align:right}
+
+.district-list-section{border-top:1px solid #e1ebea;margin-top:20px;padding-top:16px}
+.district-chips{display:flex;flex-wrap:wrap;gap:6px}
+.district-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5e5e3;background:#f7fbfa;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#1b4b53;max-width:100%}
+.district-chip:hover{border-color:#4b9c98;background:#e8f5f1}
+.district-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.district-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.district-chip small{color:#6a8589;font-weight:700}
+
+.gh-profile-card{display:flex;align-items:center;gap:12px;background:#f4f9f8;border:1px solid #d8e7e4;border-radius:10px;padding:11px;margin-bottom:14px}
+.gh-profile-card img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(18,62,74,.14);flex:none}
+.gh-profile-card>div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.gh-profile-card strong{font-size:14px;color:#163d47;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gh-profile-card small{font:11px/1.35 'Segoe UI',sans-serif;color:#5f7a7e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gh-profile-card a{font-size:11px;font-weight:800;color:#1f7772;text-decoration:none}
+.gh-profile-card a:hover{text-decoration:underline}
+
+@media(max-width:860px){.city-onboarding{grid-template-columns:1fr;padding:28px 20px 56px}.bar-divider{display:none}}
+@media(max-width:600px){.inline-url-form{width:100%}.inline-url-form input{flex:1;width:auto}.inline-count-form{flex:1}.inline-count-form input{flex:1;width:auto}}

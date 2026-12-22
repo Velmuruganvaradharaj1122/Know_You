@@ -10,7 +10,8 @@ interface Props {
   onSend: (room: ChatRoom, body: string) => void
   onRemove: (messageId: string) => void
   onClearSubject: () => void
-  onOpenCity: () => void
+  onOpenCareerCity: () => void
+  onOpenDevCity: () => void
   onFindObject: (message: ChatMessage) => void
   onManageData: () => void
   onEditProfile: () => void
@@ -37,7 +38,7 @@ function dateLabel(value: string) {
   return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: date.getFullYear() === now.getFullYear() ? undefined : 'numeric' }).format(date)
 }
 
-export default function CommunityHub({ data, subject, onSend, onRemove, onClearSubject, onOpenCity, onFindObject, onManageData, onEditProfile }: Props) {
+export default function CommunityHub({ data, subject, onSend, onRemove, onClearSubject, onOpenCareerCity, onOpenDevCity, onFindObject, onManageData, onEditProfile }: Props) {
   const [room, setRoom] = useState<ChatRoom>('General')
   const [draft, setDraft] = useState('')
   const [search, setSearch] = useState('')
@@ -62,12 +63,12 @@ export default function CommunityHub({ data, subject, onSend, onRemove, onClearS
   function composerKey(event: KeyboardEvent<HTMLTextAreaElement>) { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }
 
   return <main className="chat-page">
-    <div className="chat-topline"><div><p>Know You community</p><h1>Community chat</h1></div><div className="chat-topline-actions"><span className="chat-local-state"><span /> Stored in this browser</span><button onClick={onOpenCity}>Explore city ↗</button></div></div>
+    <div className="chat-topline"><div><p>Know You community</p><h1>Community chat</h1></div><div className="chat-topline-actions"><span className="chat-local-state"><span /> Stored in this browser</span><button onClick={onOpenCareerCity}>Career City ↗</button><button className="secondary-top-btn" onClick={onOpenDevCity}>Dev City ↗</button></div></div>
     <div className="chat-layout">
       <aside className="chat-sidebar">
         <div className="chat-sidebar-title"><h2>Rooms</h2><span>{rooms.length}</span></div>
         <nav className="chat-room-list" aria-label="Chat rooms">{rooms.map(item => { const count = data.messages.filter(message => message.room === item.name).length; return <button key={item.name} className={`chat-room ${room === item.name ? 'selected' : ''}`} onClick={() => chooseRoom(item.name)} aria-current={room === item.name ? 'page' : undefined}><span className="chat-room-symbol">{item.symbol}</span><span className="chat-room-copy"><strong>{item.name}</strong><small>{count ? `${count} ${count === 1 ? 'message' : 'messages'}` : item.description}</small></span></button> })}</nav>
-        <div className="chat-sidebar-bottom"><div className="chat-city-symbol">⌂</div><h3>Your city is nearby</h3><p>Discuss a building or car directly from the city editor.</p><button onClick={onOpenCity}>Open Know You City</button></div>
+        <div className="chat-sidebar-bottom"><div className="chat-city-symbol">⌂</div><h3>Profile cities</h3><p>Explore your LinkedIn network in Career City or GitHub activity in Dev City.</p><div className="chat-city-links"><button onClick={onOpenCareerCity}>Career City</button> · <button onClick={onOpenDevCity}>Dev City</button></div></div>
       </aside>
       <section className="chat-main" aria-label={`${room} chat`}>
         <header className="chat-room-header"><div className="chat-room-header-icon">{selectedRoom.symbol}</div><div><h2>{room}</h2><p>{selectedRoom.description}</p></div><button className="chat-search-toggle" onClick={() => document.getElementById('chat-search')?.focus()} aria-label="Search messages">⌕</button></header>

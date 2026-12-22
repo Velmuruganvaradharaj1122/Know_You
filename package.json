@@ -11,6 +11,8 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@types/papaparse": "^5.5.3",
+    "papaparse": "^5.7.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.188.0"
